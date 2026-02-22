@@ -1,0 +1,24 @@
+package com.onlinecourse.courseregistration.Course.Service;
+
+import java.util.List;
+
+import com.onlinecourse.courseregistration.Course.Entity.CourseEntity;
+
+public interface CourseService {
+
+    CourseEntity createCourse(CourseEntity course);
+
+    CourseEntity getCourseById(Long id);
+
+    CourseEntity updateCourse(Long id, CourseEntity courseDetails);
+
+    void  deleteCourse(Long id);
+
+    List<CourseEntity> getAllCourses();
+
+    List<CourseEntity> searchCourses(String title);
+    
+    List<CourseEntity> getCoursesByInstructor(Long instructorId);
+
+
+}

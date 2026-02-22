@@ -1,0 +1,10 @@
+package com.onlinecourse.courseregistration.Enrollment.Service;
+
+import com.onlinecourse.courseregistration.Enrollment.Entity.EnrollmentEntity;
+
+public interface EnrollmentService {
+    EnrollmentEntity enrollUser(Long userId, Long courseId);
+
+    void cancelEnrollment(Long enrollmentId);
+    
+}

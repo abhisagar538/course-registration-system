@@ -1,0 +1,12 @@
+package com.onlinecourse.courseregistration.Enrollment.Repository;
+import com.onlinecourse.courseregistration.Enrollment.Entity.EnrollmentEntity;
+
+import java.util.List;
+import org.springframework.data.jpa.repository.JpaRepository;
+public interface EnrollmentRepository extends JpaRepository<EnrollmentEntity, Long> {
+    List<EnrollmentEntity> findByUserId(Long userId);
+    
+    List<EnrollmentEntity> findByCourseId(Long courseId);
+
+    
+}

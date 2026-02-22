@@ -1,0 +1,52 @@
+package com.onlinecourse.courseregistration.Course.Service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.onlinecourse.courseregistration.Course.Entity.CourseEntity;
+import com.onlinecourse.courseregistration.Course.Repository.CourseRepository;
+@Service
+public class CourseServiceImpl implements CourseService{
+    @Autowired
+    private CourseRepository courseRepository;
+    
+    @Override
+    public CourseEntity createCourse(CourseEntity course) {
+        return courseRepository.save(course);
+    }
+    
+    @Override
+    public CourseEntity getCourseById(Long id) {
+        return courseRepository.findById(id).orElse(null);
+    }
+
+    @Override
+    public CourseEntity updateCourse(Long id, CourseEntity courseDetails) {
+        CourseEntity course = courseRepository.findById(id).orElse(null);
+        if (course != null) {
+            course.setTitle(courseDetails.getTitle());
+            course.setDescription(courseDetails.getDescription());
+            course.setPrice(courseDetails.getPrice());
+            return courseRepository.save(course);
+        }
+        return null;
+    }
+
+    @Override
+    public void deleteCourse(Long id) {
+        courseRepository.deleteById(id);
+    }
+
+    @Override
+    public List<CourseEntity> getAllCourses() {
+        return courseRepository.findAll();
+    }
+
+    @Override
+    public List<CourseEntity> searchCourses(String title) {
+        return courseRepository.findByTitleContainingIgnoreCase(title);
+    }   
+    
+}

@@ -1,0 +1,12 @@
+package com.onlinecourse.courseregistration.Course.Repository;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.onlinecourse.courseregistration.Course.Entity.CourseEntity;
+
+public interface CourseRepository extends JpaRepository<CourseEntity, Long> {
+    List<CourseEntity> findByTitleContainingIgnoreCase(String title);
+    
+}

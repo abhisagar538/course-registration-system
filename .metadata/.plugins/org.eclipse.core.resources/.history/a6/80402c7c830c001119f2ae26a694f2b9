@@ -1,0 +1,5 @@
+package com.onlinecourse.courseregistration.User.Entity;
+
+public class UserRole {
+
+}

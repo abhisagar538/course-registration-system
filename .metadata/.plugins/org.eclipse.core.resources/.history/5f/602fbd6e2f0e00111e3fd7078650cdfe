@@ -1,0 +1,37 @@
+package com.onlinecourse.courseregistration;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import com.onlinecourse.courseregistration.Course.Entity.CourseEntity;
+import com.onlinecourse.courseregistration.Course.Service.CourseService;
+
+@SpringBootTest
+class CourseregistrationApplicationTests {
+
+    @Autowired
+    private CourseService courseService;
+
+    @Test
+    void contextLoads() {
+        assertTrue(true);
+    }
+
+    @Test
+    void createCourseTest() {
+
+        CourseEntity course = new CourseEntity();
+        course.setTitle("JUnit Test Course");
+        course.setDescription("Testing");
+        course.setPrice(500.0);
+
+        // ⚠️ Make sure instructor with ID 1 exists in DB
+        CourseEntity savedCourse = courseService.createCourse(course, 1L);
+
+        assertNotNull(savedCourse.getId());
+        assertEquals("JUnit Test Course", savedCourse.getTitle());
+    }
+}

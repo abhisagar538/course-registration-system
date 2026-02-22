@@ -1,0 +1,44 @@
+package com.onlinecourse.courseregistration;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.onlinecourse.courseregistration.Course.Entity.CourseEntity;
+import com.onlinecourse.courseregistration.Course.Service.CourseService;
+
+@SpringBootTest
+@Transactional   
+class CourseregistrationApplicationTests {
+
+    @Autowired
+    private CourseService courseService;
+
+    @Test
+    void contextLoads() {
+        assertTrue(true);
+    }
+
+    @Test
+    void getAllCoursesTest() {
+        assertNotNull(courseService.getAllCourses());
+    }
+
+    @Test
+    void createCourseTest() {
+
+        CourseEntity course = new CourseEntity();
+        course.setTitle("JUnit Safe Course");
+        course.setDescription("Will not stay in DB");
+        course.setPrice(999.0);
+
+        
+        CourseEntity saved = courseService.createCourse(course, 1L);
+
+        assertNotNull(saved.getId());
+        assertEquals("JUnit Safe Course", saved.getTitle());
+    }
+}

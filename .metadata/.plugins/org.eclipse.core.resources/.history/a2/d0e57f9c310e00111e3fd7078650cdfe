@@ -1,0 +1,96 @@
+package com.onlinecourse.courseregistration;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.onlinecourse.courseregistration.Course.Entity.CourseEntity;
+import com.onlinecourse.courseregistration.Course.Service.CourseService;
+import com.onlinecourse.courseregistration.User.Entity.UserEntity;
+import com.onlinecourse.courseregistration.User.Entity.UserRole;
+import com.onlinecourse.courseregistration.User.Repository.UserRepository;
+import com.onlinecourse.courseregistration.Enrollment.Service.EnrollmentService;
+
+@SpringBootTest
+@Transactional
+class CourseregistrationApplicationTests {
+
+    @Autowired
+    private CourseService courseService;
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private EnrollmentService enrollmentService;
+
+    @Test
+    void contextLoads() {
+        assertTrue(true);
+    }
+
+    @Test
+    void createCourseTest() {
+
+        // Create instructor first
+        UserEntity instructor = new UserEntity();
+        instructor.setName("Test Instructor");
+        instructor.setEmail("testinstructor@gmail.com");
+        instructor.setPassword("123");
+        instructor.setRole(UserRole.INSTRUCTOR);
+
+        UserEntity savedInstructor = userRepository.save(instructor);
+
+        CourseEntity course = new CourseEntity();
+        course.setTitle("JUnit Safe Course");
+        course.setDescription("Temporary");
+        course.setPrice(999.0);
+
+        CourseEntity savedCourse =
+                courseService.createCourse(course, savedInstructor.getId());
+
+        assertNotNull(savedCourse.getId());
+    }
+
+    @Test
+    void enrollUserTest() {
+
+        // Create student
+        UserEntity student = new UserEntity();
+        student.setName("Test Student");
+        student.setEmail("student@gmail.com");
+        student.setPassword("123");
+        student.setRole(UserRole.STUDENT);
+
+        UserEntity savedStudent = userRepository.save(student);
+
+        // Create instructor
+        UserEntity instructor = new UserEntity();
+        instructor.setName("Instructor");
+        instructor.setEmail("inst@gmail.com");
+        instructor.setPassword("123");
+        instructor.setRole(UserRole.INSTRUCTOR);
+
+        UserEntity savedInstructor = userRepository.save(instructor);
+
+        // Create course
+        CourseEntity course = new CourseEntity();
+        course.setTitle("Test Course");
+        course.setDescription("Desc");
+        course.setPrice(500.0);
+
+        CourseEntity savedCourse =
+                courseService.createCourse(course, savedInstructor.getId());
+
+        // Enroll
+        var enrollment =
+                enrollmentService.enrollUser(
+                        savedStudent.getId(),
+                        savedCourse.getId());
+
+        assertNotNull(enrollment.getId());
+    }
+}
